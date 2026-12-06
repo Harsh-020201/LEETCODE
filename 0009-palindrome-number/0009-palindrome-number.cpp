@@ -1,23 +1,21 @@
-class Solution {
-public:
-    bool isPalindrome(int x) {
-        long int rev_num=0;
-        long int last_dig;
-        long int dup=x;
-        if(x<0){
-           return false;
+#include<bits/stdc++.h>
+using namespace std;
+class Solution{
+    public:
+    int last_digit;
+    int n; 
+    bool isPalindrome(int n){
+        if (n < 0 || (n % 10 == 0 && n != 0)){
+            return false;
         }
-        while(x!=0){
-            last_dig=x%10;
-            rev_num=(rev_num*10)+last_dig;
-            x/=10;
-            
+        int original_number=n;
+        long long reversed_number=0;
+
+        while(n>0){
+            last_digit=n%10;
+            reversed_number = reversed_number*10 + last_digit;
+            n/=10;
         }
-       if(dup==rev_num){
-                return true;
-            }
-            else{
-                return false;
-            }
+        return reversed_number == original_number;
     }
 };
